@@ -1,0 +1,17 @@
+{
+  "example_only": true,
+  "note": "只演示计算格式。全部金额为测试假设，不能据此给真实软件项目定价。",
+  "currency": "CNY",
+  "unit": "万元",
+  "tax_basis": "exclusive",
+  "price_type": "sales",
+  "items": [
+    {"id":"design","name":"需求与设计","low":2,"high":3,"price_basis":"engineering_assumption"},
+    {"id":"development","name":"约定业务功能开发","low":8,"high":13,"price_basis":"engineering_assumption"},
+    {"id":"test-deploy","name":"测试部署及培训","low":3,"high":4,"price_basis":"engineering_assumption"},
+    {"id":"warranty","name":"约定质保及预留","low":2,"high":3,"price_basis":"engineering_assumption"}
+  ],
+  "special_factors": [],
+  "claimed_total": {"low":15,"high":23},
+  "recommended_budget": 20
+}
