@@ -9,30 +9,31 @@ const make = (ranges, overrides = {}) => ({
   ...overrides,
 });
 
-test('旧报价八项正确合计为106—139，保留错误声明供审计', () => {
-  const out = calculateQuote(make([[38,48],[26,30],[8,12],[7,10],[8,12],[6,9],[8,10],[5,8]], { claimed_total: { low: 106, high: 129 } }));
+// 以下金额均为合成测试数据，不对应真实项目或价格参考。
+test('分项合计不符时保留错误声明并返回正确区间', () => {
+  const out = calculateQuote(make([[12,18],[8,12],[5,9]], { claimed_total: { low: 25, high: 35 } }));
   assert.equal(out.ok, false);
-  assert.deepEqual(out.effective_total, { low: '106', high: '139' });
+  assert.deepEqual(out.effective_total, { low: '25', high: '39' });
   assert.equal(out.errors[0].code, 'TOTAL_MISMATCH');
-  assert.deepEqual(out.errors[0].actual, { low: '106', high: '129' });
+  assert.deepEqual(out.errors[0].actual, { low: '25', high: '35' });
 });
 
-test('案例六项合计100—150，120为区间内建议数而非中点', () => {
-  const out = calculateQuote(make([[35,50],[20,30],[12,20],[8,12],[20,28],[5,10]], { recommended_budget: 120 }));
+test('建议金额可以位于合计区间内而不等于中点', () => {
+  const out = calculateQuote(make([[5,8],[3,5],[2,4]], { recommended_budget: 12 }));
   assert.equal(out.ok, true);
-  assert.deepEqual(out.sales_total, { low: '100', high: '150' });
-  assert.equal(out.recommended_budget, '120');
-  assert.equal(out.counted_item_ids.length, 6);
+  assert.deepEqual(out.sales_total, { low: '10', high: '17' });
+  assert.equal(out.recommended_budget, '12');
+  assert.equal(out.counted_item_ids.length, 3);
 });
 
-test('跨境包内的运输、差旅明细不再次加入总额', () => {
-  const data = make([[80,122],[20,28]]);
-  data.items.push({ id: 'travel', name: '差旅明细', low: 8, high: 10, price_basis: 'engineering_assumption', included_in: 'line-1' });
-  data.items.push({ id: 'freight', name: '运输明细', low: 3, high: 5, price_basis: 'engineering_assumption', included_in: 'line-1' });
+test('已包含的费用明细不再次加入总额', () => {
+  const data = make([[8,12],[2,4]]);
+  data.items.push({ id: 'training', name: '培训明细', low: 0.5, high: 1, price_basis: 'engineering_assumption', included_in: 'line-1' });
+  data.items.push({ id: 'deployment', name: '部署明细', low: 0.2, high: 0.5, price_basis: 'engineering_assumption', included_in: 'line-1' });
   const out = calculateQuote(data);
   assert.equal(out.ok, true);
-  assert.deepEqual(out.effective_total, { low: '100', high: '150' });
-  assert.deepEqual(out.embedded_item_ids, ['travel', 'freight']);
+  assert.deepEqual(out.effective_total, { low: '10', high: '16' });
+  assert.deepEqual(out.embedded_item_ids, ['training', 'deployment']);
 });
 
 test('80万元成本的25%毛利与25%成本加成不同', () => {
@@ -54,7 +55,7 @@ test('销售报价禁止重复加利润；成本没有利润参数时保持成�
 });
 
 test('禁止混合金额单位、币种和税费口径', () => {
-  for (const [field, value] of [['unit','元'], ['currency','AUD'], ['tax_basis','inclusive'], ['price_type','cost']]) {
+  for (const [field, value] of [['unit','元'], ['currency','USD'], ['tax_basis','inclusive'], ['price_type','cost']]) {
     const data = make([[10,20]]);
     data.items[0][field] = value;
     assert.equal(calculateQuote(data).errors[0].code, 'MIXED_BASIS');

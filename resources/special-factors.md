@@ -23,24 +23,14 @@
 
 ## 跨境分支（仅当触发）
 
-按实际项目所在地判断；境外纯软件远程交付不自动加入设备运输、RCM、当地布线或两人两次出差。
+按实际项目所在地判断；境外纯软件远程交付不自动加入设备运输、设备认证、当地布线或固定次数的出差。
 
 分别明确：供货方、进口方、适用的合规责任方、现场施工方、数据控制/处理职责、税费缴付和合同币种。不要默认全部由客户承担，也不要无依据承诺我方可以办理所有事务。
 
 原始视频、位置记录等按客户确认的部署环境和授权处理；远程可看数据不等于默认允许跨境训练、标注或再使用。引用具体法规、税率、签证等事实前，核查当前官方资料。
 
-### 澳大利亚查询入口（线索，不是固定法律结论或费率库）
+### 适用规则与核价
 
-维护日期：2026-12-07。每次涉及具体规则时重新核查适用性和现行版本。
+按实际目的地，从当地监管、海关、税务、移民及数据保护主管部门的官方资料核查适用要求；不预置特定国家的法规、固定费率或认证套餐。
 
-- 设备供应和标签：ACMA https://www.acma.gov.au/know-what-you-must-do
-- 责任供应商：ACMA https://www.acma.gov.au/step-4-register-responsible-supplier
-- 电气设备范围：EESS https://www.eess.gov.au/equipment/not-in-scope/
-- 进口税：ABF https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/cost-of-importing-goods/gst-and-other-taxes
-- 企业进口：ATO https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/rules-for-specific-transactions/international-transactions/gst-and-imported-goods
-- 当地布线：ACMA https://www.acma.gov.au/cabling-provider-rules
-- 现场活动签证：Home Affairs https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/business-visitor-stream
-- 员工监控：OAIC https://www.oaic.gov.au/privacy/your-privacy-rights/surveillance-and-monitoring/workplace-monitoring-and-surveillance
-- 跨境个人信息：OAIC https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information
-
-未取得核价时不要写“RCM固定6—9万”。不要对整个软硬件合同统一乘进口税率，也不要因未来可能抵扣就删除当期税费付款需求。不要把商务访客签证默认用于安装调试。AAWCS等行业认证仅在实际适用并确认后评估。
+未取得核价时，不承诺固定认证费用。不要对整个软硬件合同统一乘进口税率，也不要因未来可能抵扣就删除当期税费付款需求。现场人员的活动许可及行业认证，按实际交付内容和适用要求确认后再评估。

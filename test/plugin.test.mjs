@@ -16,7 +16,7 @@ test('native skill registration has supported identity, invocation policy and re
   assert.deepEqual(s.invocation, { modelInvocable: true, userInvocable: true });
   assert.equal(s.resourceBase.kind, 'directory');
   assert.ok(s.content.includes('跨境是特殊报价因素'));
-  for (const rel of ['resources/estimating.md','resources/client-copy.md','resources/special-factors.md','resources/math-input.md','scripts/quote-math.mjs','examples/australia-factory.json']) {
+  for (const rel of ['resources/estimating.md','resources/client-copy.md','resources/special-factors.md','resources/math-input.md','scripts/quote-math.mjs','examples/domestic-software.json']) {
     assert.ok(existsSync(new URL(`../${rel}`, import.meta.url)), `Missing resource: ${rel}`);
   }
   assert.equal(s.resourceBase.path, fileURLToPath(new URL('../', import.meta.url)));

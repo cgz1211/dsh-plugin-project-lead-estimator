@@ -1,12 +1,12 @@
 # 项目线索估价 · DeepSeek Harness 插件
 
-版本：0.1.0。目标：把早期客户需求变成可讨论的预算范围，再按需要生成明细或可直接转发的简短回复。
+版本：0.1.1。目标：把早期客户需求变成可讨论的预算范围，再按需要生成明细或可直接转发的简短回复。
 
 ## 安装
 
 这是 DeepSeek Harness 原生组合包（bundle），不是普通聊天网页的浏览器扩展。
 
-1. 将 `dsh-plugin-project-lead-estimator-0.1.0.tgz` 下载到运行 Harness 的电脑。
+1. 将 `dsh-plugin-project-lead-estimator-0.1.1.tgz` 下载到运行 Harness 的电脑。
 2. 在 Harness 打开“插件 → 添加插件”，选择本地安装方式或输入该文件的完整路径，完成安装并启用。
 3. 在选好工作区的会话中输入 `/project-lead-estimator`，粘贴客户需求。
 
@@ -19,7 +19,7 @@
 已安装 dsh CLI 的用户可使用官方安装命令；`当前profile`需要替换为实际使用的配置：
 
 ```sh
-dsh plugin --profile 当前profile add /完整路径/dsh-plugin-project-lead-estimator-0.1.0.tgz
+dsh plugin --profile 当前profile add /完整路径/dsh-plugin-project-lead-estimator-0.1.1.tgz
 ```
 
 无需发布npm、无需构建脚本、无额外运行时依赖。本插件复用 Harness 已配置的模型，不增加独立API密钥。宿主原有模型调用仍遵循该服务的费用和数据处理条款。
@@ -52,19 +52,18 @@ dsh plugin --profile 当前profile add /完整路径/dsh-plugin-project-lead-est
 
 - 信息不完整时，先给带明确假设的预算，不默认长篇追问。
 - 区分客户原话、估价假设和待确认事项。
-- 保留客户原始范围，不把“动作识别”自动变成两个固定场景。
+- 保留客户原始范围，不擅自替换成预设场景或默认配置。
 - 按需要加载计算与参考资料，不把所有规则都塞进每次客户回复。
 - **跨境仅属于特殊报价因素**；普通国内软件项目不出现跨境提示或费用。
 - 其他特殊因素包括明确的特殊环境、多现场、赶工、复杂接口、AI数据/研发不确定性等；只有相关时启用。
 - 内部成本、销售报价、税口径和毛利计算分别处理。
-- 内置澳洲案例仅用于回顾该次100万—150万元预算，不能作为其他项目的价格基准。
+- 随包示例仅演示计算格式，数字均为虚构假设，不能作为真实项目的价格基准。
 
 ## 金额校验
 
 随包的 `scripts/quote-math.mjs` 是无网络、无写文件的确定性计算器，通过宿主已授权的终端能力运行。它检查区间加总、包含关系、重复收费键、混合币种/单位、毛利/加成和建议金额。
 
 ```sh
-node scripts/quote-math.mjs examples/australia-factory.json
 node scripts/quote-math.mjs examples/domestic-software.json
 npm test
 ```

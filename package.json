@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-project-lead-estimator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "项目线索估价：快速预算、按需拆分、客户简讯与特殊因素评估。",
   "type": "module",
   "main": "./index.js",
